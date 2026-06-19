@@ -1,0 +1,81 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class PlaylistManager {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> playlist = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Playlist Manager =====");
+            System.out.println("1. Add Song");
+            System.out.println("2. View Playlist");
+            System.out.println("3. Remove Song");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine(); // Consume newline
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter song name: ");
+                    String song = sc.nextLine();
+                    playlist.add(song);
+                    System.out.println("Song added successfully.");
+                    displayPlaylist(playlist);
+                    break;
+
+                case 2:
+                    displayPlaylist(playlist);
+                    break;
+
+                case 3:
+                    if (playlist.isEmpty()) {
+                        System.out.println("Playlist is empty. No songs to remove.");
+                    } else {
+                        System.out.print("Enter song name to remove: ");
+                        String removeSong = sc.nextLine();
+
+                        if (playlist.remove(removeSong)) {
+                            System.out.println("Song removed successfully.");
+                        } else {
+                            System.out.println("Song not found in playlist.");
+                        }
+
+                        displayPlaylist(playlist);
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Exiting Playlist Manager...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice! Please try again.");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+
+    // Method to display playlist
+    public static void displayPlaylist(ArrayList<String> playlist) {
+
+        System.out.println("\n----- Current Playlist -----");
+
+        if (playlist.isEmpty()) {
+            System.out.println("Playlist is empty.");
+        } else {
+            for (int i = 0; i < playlist.size(); i++) {
+                System.out.println((i + 1) + ". " + playlist.get(i));
+            }
+        }
+    }
+}

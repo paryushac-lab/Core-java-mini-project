@@ -1,0 +1,58 @@
+case 3:
+    try {
+        if (playlist.isEmpty()) {
+            throw new Exception("Playlist is empty.");
+        }
+
+        System.out.print("Enter song name to remove: ");
+        String removeSong = sc.nextLine();
+
+        if (!playlist.contains(removeSong)) {
+            throw new Exception("Song '" + removeSong + "' does not exist in the playlist.");
+        }
+
+        playlist.remove(removeSong);
+        System.out.println("Song removed successfully.");
+
+    } catch (Exception e) {
+        System.out.println("Error: " + e.getMessage());
+    }
+
+    displayPlaylist(playlist);
+    break;
+    import java.util.ArrayList;
+import java.util.Scanner;
+
+public class PlaylistManager {
+
+    public static void main(String[] args) {
+
+        ArrayList<String> playlist = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+
+        playlist.add("Believer");
+        playlist.add("Shape of You");
+        playlist.add("Perfect");
+
+        System.out.println("Current Playlist: " + playlist);
+
+        try {
+            System.out.print("Enter song name to remove: ");
+            String song = sc.nextLine();
+
+            if (!playlist.contains(song)) {
+                throw new Exception("Song '" + song + "' not found in the playlist.");
+            }
+
+            playlist.remove(song);
+            System.out.println("Song removed successfully.");
+
+        } catch (Exception e) {
+            System.out.println("Error: " + e.getMessage());
+        }
+
+        System.out.println("Updated Playlist: " + playlist);
+
+        sc.close();
+    }
+}

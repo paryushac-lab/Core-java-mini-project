@@ -1,0 +1,27 @@
+import java.util.Scanner;
+
+public class UserLogin {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        // Accept username
+        System.out.print("Enter Username: ");
+        String username = sc.nextLine();
+
+        // Accept password
+        System.out.print("Enter Password: ");
+        String password = sc.nextLine();
+
+        // Validate inputs
+        if (username.trim().isEmpty() || password.trim().isEmpty()) {
+            System.out.println("Error: Username and Password cannot be empty.");
+        } else {
+            System.out.println("Login Successful!");
+            System.out.println("Welcome, " + username + "!");
+        }
+
+        sc.close();
+    }
+}

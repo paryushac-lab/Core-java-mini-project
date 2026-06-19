@@ -1,0 +1,136 @@
+public class Song {
+
+    private String title;
+    private String artist;
+
+    // Constructor
+    public Song(String title, String artist) {
+        this.title = title;
+        this.artist = artist;
+    }
+
+    // Getters
+    public String getTitle() {
+        return title;
+    }
+
+    public String getArtist() {
+        return artist;
+    }
+
+    // Setters
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public void setArtist(String artist) {
+        this.artist = artist;
+    }
+
+    // Display song details
+    @Override
+    public String toString() {
+        return "Title: " + title + " | Artist: " + artist;
+    }
+}
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class PlaylistOrganiser2 {
+
+    public static void main(String[] args) {
+
+        ArrayList<Song> playlist = new ArrayList<>();
+        Scanner sc = new Scanner(System.in);
+
+        int choice;
+
+        do {
+            System.out.println("\n===== Playlist Manager =====");
+            System.out.println("1. Add Song");
+            System.out.println("2. View Playlist");
+            System.out.println("3. Remove Song");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine(); // Consume newline
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter Song Title: ");
+                    String title = sc.nextLine();
+
+                    System.out.print("Enter Artist Name: ");
+                    String artist = sc.nextLine();
+
+                    Song song = new Song(title, artist);
+                    playlist.add(song);
+
+                    System.out.println("Song added successfully.");
+                    displayPlaylist(playlist);
+                    break;
+
+                case 2:
+                    displayPlaylist(playlist);
+                    break;
+
+                case 3:
+                    if (playlist.isEmpty()) {
+                        System.out.println("Playlist is empty.");
+                    } else {
+
+                        System.out.print("Enter song title to remove: ");
+                        String removeTitle = sc.nextLine();
+
+                        boolean found = false;
+
+                        for (int i = 0; i < playlist.size(); i++) {
+
+                            if (playlist.get(i).getTitle()
+                                    .equalsIgnoreCase(removeTitle)) {
+
+                                playlist.remove(i);
+                                found = true;
+                                System.out.println("Song removed successfully.");
+                                break;
+                            }
+                        }
+
+                        if (!found) {
+                            System.out.println("Song not found.");
+                        }
+
+                        displayPlaylist(playlist);
+                    }
+                    break;
+
+                case 4:
+                    System.out.println("Thank you for using Playlist Manager!");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice.");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+
+    // Display Playlist
+    public static void displayPlaylist(ArrayList<Song> playlist) {
+
+        System.out.println("\n----- Playlist -----");
+
+        if (playlist.isEmpty()) {
+            System.out.println("Playlist is empty.");
+        } else {
+
+            for (int i = 0; i < playlist.size(); i++) {
+                System.out.println((i + 1) + ". " + playlist.get(i));
+            }
+        }
+    }
+}

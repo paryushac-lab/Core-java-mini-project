@@ -1,0 +1,106 @@
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Scanner;
+
+public class PlaylistOrganiser {
+
+    static ArrayList<String> playlist = new ArrayList<>();
+
+    // Method to log actions
+    public static void logAction(String action, String songName) {
+        try {
+            FileWriter fw = new FileWriter("playlist_log.txt", true); // Append mode
+            BufferedWriter bw = new BufferedWriter(fw);
+
+            DateTimeFormatter formatter =
+                    DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+            String time = LocalDateTime.now().format(formatter);
+
+            bw.write(time + " | " + action + " | " + songName);
+            bw.newLine();
+
+            bw.close();
+            fw.close();
+
+        } catch (IOException e) {
+            System.out.println("Error writing to log file: " + e.getMessage());
+        }
+    }
+
+    // Display playlist
+    public static void displayPlaylist() {
+        System.out.println("\nCurrent Playlist:");
+
+        if (playlist.isEmpty()) {
+            System.out.println("Playlist is empty.");
+        } else {
+            for (int i = 0; i < playlist.size(); i++) {
+                System.out.println((i + 1) + ". " + playlist.get(i));
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+        int choice;
+
+        do {
+            System.out.println("\n===== Playlist Manager =====");
+            System.out.println("1. Add Song");
+            System.out.println("2. View Playlist");
+            System.out.println("3. Remove Song");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice: ");
+
+            choice = sc.nextInt();
+            sc.nextLine(); // Consume newline
+
+            switch (choice) {
+
+                case 1:
+                    System.out.print("Enter song name: ");
+                    String song = sc.nextLine();
+
+                    playlist.add(song);
+                    System.out.println("Song added successfully.");
+
+                    logAction("ADD", song);
+                    displayPlaylist();
+                    break;
+
+                case 2:
+                    displayPlaylist();
+                    break;
+
+                case 3:
+                    System.out.print("Enter song name to remove: ");
+                    String removeSong = sc.nextLine();
+
+                    if (playlist.remove(removeSong)) {
+                        System.out.println("Song removed successfully.");
+                        logAction("REMOVE", removeSong);
+                    } else {
+                        System.out.println("Song not found.");
+                    }
+
+                    displayPlaylist();
+                    break;
+
+                case 4:
+                    System.out.println("Exiting Playlist Manager...");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 4);
+
+        sc.close();
+    }
+}
